@@ -1,5 +1,9 @@
 # SpotifyPulse — End-to-End Streaming Analytics & ML Project
 
+**[Open the live StreamSense dashboard ↗](https://pragati6306.github.io/StreamSense-2/)**
+
+Filter 148,078 plays by year to explore listening patterns, top artists and tracks, and skip rates by platform. The [GitHub Pages version](LIVE.md) displays historical model scores and does not run live predictions.
+
 ## Project Overview
 
 **SpotifyPulse** is an end-to-end analytics project designed around a real-world Spotify streaming dataset. It combines exploratory analysis, product analytics, SQL, and machine learning to uncover user listening behavior, engagement patterns, and actionable product insights.
