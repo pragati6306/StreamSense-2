@@ -1,0 +1,65 @@
+﻿<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StreamSense · Spotify listening history</title>
+<style>
+*{box-sizing:border-box}body{background:#0c1111;color:#f4f8f4;font:15px/1.5 system-ui;margin:0 auto;padding:0 5% 50px;max-width:1400px}
+header,section,article,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{padding:22px 0;border-bottom:1px solid #30403a;font-weight:700;font-size:20px}header b{color:#58ecaa;letter-spacing:2px}a{color:#87edc1;font-size:14px}
+section{margin:38px 0 24px}h1{font-size:clamp(30px,4vw,54px);letter-spacing:-.05em;line-height:1.1;margin:6px 0}small,label,footer,p{color:#a9bcb6;font-size:14px}
+select{padding:11px 16px;color:white;background:#192722;border:1px solid #456359;border-radius:10px;font:inherit}
+main,aside{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}aside{grid-template-columns:repeat(5,1fr)}
+div,figure{margin:0;padding:22px;background:#151e1c;border:1px solid #283631;border-radius:16px;min-width:0}aside strong{display:block;font-size:clamp(23px,2.4vw,36px);letter-spacing:-.04em}
+h2{font-size:19px;margin:0 0 14px}#trend{display:flex;height:190px;gap:2px;align-items:end;background:repeating-linear-gradient(#304039 0 1px,transparent 1px 25%)}
+i{flex:1;background:#57e5a3;border-radius:4px 4px 0 0;height:var(--v);min-height:2px}i:hover,i:focus{background:white}
+output{color:#77f5ba}article{margin:10px 0;flex-wrap:nowrap}span{min-width:0;overflow-wrap:anywhere}em{font-style:normal;color:#9af5cc;white-space:nowrap;font-variant-numeric:tabular-nums}
+hr{border:0;background:#31433e;height:5px;margin:0;border-radius:5px;background:linear-gradient(90deg,#68d9b1 var(--v),#30403a var(--v))}
+footer{margin-top:25px}summary{cursor:pointer}details{padding:18px;background:#172320;border-radius:14px}
+@media(max-width:820px){main{grid-template-columns:1fr}aside{grid-template-columns:repeat(2,1fr)}aside div:first-child{grid-column:span 2}div,figure{padding:15px}#trend{gap:1px}}
+</style>
+<header><span><b>▂▅█▃</b> StreamSense</span><a href="https://github.com/pragati6306/StreamSense-2">View on GitHub ↗</a></header>
+<section><span><small>SPOTIFY  /  2013–2024</small><h1>Listening history</h1></span><label>Period &nbsp; <select id="year"></select></label></section>
+<aside id="metrics"></aside>
+<figure><article><h2>Listening patterns</h2><select aria-label="Chart metric" id="mode"><option>Monthly plays</option><option>Hourly plays</option><option>Hourly skip rate</option></select></article>
+<article><output id="value"></output><small>Peak <strong id="peak"></strong></small></article><div id="trend" style="padding:0;border:0;border-radius:0"></div><article><small id="start"></small><small id="end"></small></article></figure>
+<main><div><h2>Top artists</h2><section style="display:block;margin:0" id="artists"></section></div><div><h2>Top tracks</h2><section style="display:block;margin:0" id="tracks"></section></div>
+<div><h2>Plays by platform</h2><section style="display:block;margin:0" id="platforms"></section></div><div><h2>Skip rate by platform</h2><section style="display:block;margin:0" id="rates"></section></div></main>
+<details><summary>Skip prediction · Reported model results</summary><p>Historical scores from the project dashboard. No model runs in this browser.</p>
+<article>Gradient Boosting <em>0.970 AUC · 89.7% accuracy</em></article><article>Random Forest <em>0.964 AUC · 88.3% accuracy</em></article><article>Logistic Regression <em>0.954 AUC · 87.2% accuracy</em></article></details>
+<footer><span>One listener’s history · <a href="https://mavenanalytics.io/data-playground/spotify-streaming-history">Maven Analytics</a></span>Times follow the source dataset. Counts reflect cleaned plays.</footer>
+<script src="data.js"></script>
+<script>
+const el=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US'), pct=n=>n.toFixed(1)+'%';
+const year=el('year'), mode=el('mode');
+for(const k of ['All years',...Object.keys(report).filter(Number).reverse()])year.add(new Option(k,k));
+function rows(id,items,format=fmt){
+ const root=el(id);root.replaceChildren();
+ const max=Math.max(...items.map(a=>a[1]))||1;
+ for(const [label,n] of items){
+ const line=document.createElement('article'),name=document.createElement('span'),num=document.createElement('em'),bar=document.createElement('hr');
+ name.textContent=label;num.textContent=format(n);line.append(name,num);
+ bar.style.setProperty('--v',100*n/max+'%');root.append(line,bar);
+ }}
+function draw(){
+ const d=report[year.value],m=mode.selectedIndex;
+ el('metrics').innerHTML=['Plays','Hours','Tracks','Artists','Skip rate'].map((s,i)=>'<div><small>'+s+'</small><strong>'+[fmt(d.plays),fmt(d.hours),fmt(d.tracks),fmt(d.artists),pct(100*d.skips/d.plays)][i]+'</strong></div>').join('');
+ rows('artists',d.artistTop);rows('tracks',d.trackTop.map(([t,a,n])=>[t+' · '+a,n]));
+ rows('platforms',d.platforms);rows('rates',d.platforms.map(([p,n,s])=>[p,100*s/n]),pct);
+ const months=[];
+ const first=new Date(d.months[0][0]+'-01T00:00Z'),last=new Date(d.months.at(-1)[0]+'-01T00:00Z');
+ for(let date=first;date<=last;date.setUTCMonth(date.getUTCMonth()+1)){
+ const key=date.toISOString().slice(0,7);months.push(d.months.find(r=>r[0]===key)||[key,0,0]);
+ }
+ const points=(m?d.hourly:months).map(([x,n,s])=>[m?String(x).padStart(2,'0')+':00':x,m===2?100*s/n:n]);
+ const top=Math.max(...points.map(p=>p[1])),format=m===2?pct:fmt;
+ el('start').textContent=points[0][0];el('end').textContent=points.at(-1)[0];el('peak').textContent=format(top);
+ el('trend').replaceChildren();
+ for(const [x,n] of points){
+ const bar=document.createElement('i');bar.style.setProperty('--v',100*n/(top||1)+'%');
+ bar.title=x+' · '+format(n)+(m===2?' skipped':' plays');bar.tabIndex=0;
+ bar.onmouseenter=bar.onfocus=bar.onclick=()=>el('value').textContent=bar.title;
+ if(!n)bar.style.opacity=0.15;if(n===top)bar.onfocus();el('trend').append(bar);
+ }}
+year.onchange=mode.onchange=draw;draw();
+</script></html>
+
+
