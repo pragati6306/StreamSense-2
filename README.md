@@ -1,8 +1,8 @@
 # SpotifyPulse — End-to-End Streaming Analytics & ML Project
 
-**[Open the live StreamSense dashboard ↗](https://pragati6306.github.io/StreamSense-2/)**
+**[Open StreamSense on Streamlit ↗](https://streamsense9.streamlit.app/)** · [View on GitHub Pages](https://pragati6306.github.io/StreamSense-2/)
 
-Filter 148,078 plays by year to explore listening patterns, top artists and tracks, and skip rates by platform. The [GitHub Pages version](LIVE.md) displays historical model scores and does not run live predictions.
+Filter 148,078 plays by year to explore listening patterns, top artists and tracks, and skip rates by platform. Both dashboards display historical model scores and do not run live predictions. [How the dashboard data is prepared](LIVE.md)
 
 ## Project Overview
 
