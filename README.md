@@ -188,11 +188,12 @@ to examine skip prediction, clustering, and other advanced analytical techniques
 
 ## Deploy the dashboard
 
-The dashboard can be deployed with Streamlit Community Cloud using
-`code_data_model/dashboard.py` as the app file and
-`code_data_model/requirements.txt` as its dependency file. Make sure the real
-CSV and model files are available in the repository through Git LFS before
-deploying.
+[Deploy on Streamlit Community Cloud](https://share.streamlit.io/deploy?repository=pragati6306%2FStreamSense-2&branch=main&mainModule=streamlit_app.py) using branch `main` and entry point `streamlit_app.py`.
+The app reads the same aggregated data as the GitHub Pages dashboard from
+`docs/data.js`. It displays historical model scores and requires no CSV or pickle files.
+
+To run this version locally, install the root dependencies with
+`python -m pip install -r requirements.txt` and run `streamlit run streamlit_app.py`.
 
 ## Expected Outcomes
 
