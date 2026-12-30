@@ -1,4 +1,4 @@
-# SpotifyPulse — End-to-End Streaming Analytics & ML Project
+# StreamSense — End-to-End Streaming Analytics & ML Project
 
 **[Open StreamSense on Streamlit ↗](https://streamsense9.streamlit.app/)** · [View on GitHub Pages](https://pragati6306.github.io/StreamSense-2/)
 
@@ -6,7 +6,7 @@ Filter 148,078 plays by year to explore listening patterns, top artists and trac
 
 ## Project Overview
 
-**SpotifyPulse** is an end-to-end analytics project designed around a real-world Spotify streaming dataset. It combines exploratory analysis, product analytics, SQL, and machine learning to uncover user listening behavior, engagement patterns, and actionable product insights.
+**StreamSense** is an end-to-end analytics project designed around a real-world Spotify streaming dataset. It combines exploratory analysis, product analytics, SQL, and machine learning to uncover user listening behavior, engagement patterns, and actionable product insights.
 
 The project focuses on understanding how users interact with the platform, identifying factors influencing song skips and retention, and applying data-driven methods to support product and business decisions.
 
@@ -88,7 +88,7 @@ SQL is used to perform event-level and session-level analysis efficiently.
 
 ## Key Business Questions
 
-SpotifyPulse is designed to answer questions such as:
+StreamSense is designed to answer questions such as:
 
 1. **When are users most active on the platform?**
 2. **Which platforms generate the strongest engagement?**
@@ -197,7 +197,7 @@ To run this version locally, install the root dependencies with
 
 ## Expected Outcomes
 
-SpotifyPulse aims to deliver:
+StreamSense aims to deliver:
 
 * A comprehensive view of Spotify user listening behavior
 * Data-backed recommendations for improving product engagement
